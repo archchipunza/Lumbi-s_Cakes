@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Deny access to .env
+<Files ".env">
+    Require all denied
+</Files>
+
+# Skip rewriting if the request is already for the public folder
+RewriteRule ^public/ - [L]
+
+# Redirect all other requests to the public folder
+RewriteRule ^(.*)$ public/$1 [L,NC,QSA]
+</IfModule>

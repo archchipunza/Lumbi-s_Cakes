@@ -1,0 +1,31 @@
+LUMBI'S CAKES WEBSITE TECHNOLOGIES
+
+Frontend:
+- HTML: Basic page structure
+- CSS: Styling, including glass morphism effects with semi-transparent elements
+- JavaScript: Client-side interactivity
+
+Backend:
+- PHP (v8.1+): Server-side scripting and template rendering
+- Composer: PHP dependency management
+
+Database:
+- Database system (specific type not identified)
+
+Third-party Integrations:
+- Stripe (stripe/stripe-php): Payment processing
+- PHPDotEnv (vlucas/phpdotenv): Environment variable management
+- Brevo/SendinBlue: Email marketing or transactional emails
+
+Architecture:
+- PSR-4 autoloading standard for PHP class organization
+- Structured directory layout:
+  - src/: PHP classes
+  - templates/: View files
+  - public/: Web-accessible assets
+  - database/: Database files
+  - assets/: Static resources
+
+Design Features:
+- Glass morphism UI design
+- Fixed background image (backgrounds.jpg) with semi-transparent overlays

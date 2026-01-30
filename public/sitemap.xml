@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://lumbiscakes.me/</loc>
+    </url>
+    <url>
+        <loc>https://lumbiscakes.me/about</loc>
+    </url>
+    <url>
+        <loc>https://lumbiscakes.me/cakes</loc>
+    </url>
+    <url>
+        <loc>https://lumbiscakes.me/cart</loc>
+    </url>
+    <url>
+        <loc>https://lumbiscakes.me/checkout</loc>
+    </url>
+    <url>
+        <loc>https://lumbiscakes.me/custom</loc>
+    </url>
+    <url>
+        <loc>https://lumbiscakes.me/delivery</loc>
+    </url>
+    <url>
+        <loc>https://lumbiscakes.me/terms</loc>
+    </url>
+    <url>
+        <loc>https://lumbiscakes.me/404</loc>
+    </url>
+</urlset>

@@ -1,0 +1,264 @@
+# Lumbi's Cakes - Adding & Managing Products and Images
+## A Beginner's Guide
+
+This document provides instructions on how to add new products, edit existing products, manage product images, and modify prices on your Lumbi's Cakes website.
+
+=======================================
+## TABLE OF CONTENTS
+=======================================
+1. Understanding the Database Structure
+2. Adding New Products
+3. Editing Existing Products
+4. Managing Product Images
+5. Modifying Cake Prices & Size Pricing
+6. Image Requirements & Best Practices
+7. Troubleshooting
+
+=======================================
+## 1. UNDERSTANDING THE DATABASE STRUCTURE
+=======================================
+
+The website uses MySQL database with two main tables for products:
+
+- `products`: Stores the main product information
+- `product_images`: Stores multiple images for each product
+
+The product_images table allows each product to have multiple images that can be scrolled through in the carousel.
+
+=======================================
+## 2. ADDING NEW PRODUCTS
+=======================================
+
+### Method 1: Using phpMyAdmin (Recommended for Beginners)
+
+1. Open your web browser and navigate to: http://localhost/phpmyadmin/
+2. Log in with your MySQL username and password
+3. Select the Lumbi's Cakes database from the left sidebar
+4. Click on the "products" table
+5. Click on the "Insert" tab at the top
+6. Fill in the product details:
+   - id: Leave blank (auto-increment)
+   - name: Product name (e.g., "Chocolate Delight Cake")
+   - description: Detailed description of the product
+   - price: Price in decimal format (e.g., 29.99)
+   - image_url: Path to main image (e.g., "/assets/images/cakes/chocolate-new.jpg")
+   - category: Use "regular" for standard cakes or "custom" for custom options
+   - is_custom: Use 0 for standard products, 1 for custom products
+   - created_at: Leave blank for current timestamp
+7. Click "Go" to add the product
+
+### Method 2: Using SQL
+
+Run this SQL command in phpMyAdmin SQL tab or through MySQL command line:
+
+```sql
+INSERT INTO products (name, description, price, image_url, category) 
+VALUES ('Red Velvet Delight', 'Delicious red velvet cake with cream cheese frosting.', 32.99, '/assets/images/cakes/red-velvet-new.jpg', 'regular');
+```
+
+=======================================
+## 3. EDITING EXISTING PRODUCTS
+=======================================
+
+### Method 1: Using phpMyAdmin
+
+1. Open phpMyAdmin and navigate to the products table
+2. Click the "Browse" tab to see all products
+3. Find the product you want to edit
+4. Click the "Edit" (pencil) icon on that row
+5. Make your changes
+6. Click "Go" to save
+
+### Method 2: Using SQL
+
+```sql
+UPDATE products 
+SET name = 'New Cake Name', 
+    description = 'Updated description', 
+    price = 34.99 
+WHERE id = 3;
+```
+(Replace id=3 with the actual product ID you want to update)
+
+=======================================
+## 4. MANAGING PRODUCT IMAGES
+=======================================
+
+Each product can have multiple images displayed in a carousel. Here's how to manage them:
+
+### Adding Images to the Server
+
+1. Prepare your image files (see Image Requirements section)
+2. Upload images to: /Applications/XAMPP/xamppfiles/htdocs/Lumbi's_Cakes/public/assets/images/cakes/
+3. Use a consistent naming convention (e.g., product-name-1.jpg, product-name-2.jpg)
+
+### Adding Images to the Database
+
+1. First, identify the product_id of the cake you want to add images for
+2. Open phpMyAdmin and select the product_images table
+3. Click the "Insert" tab
+4. Fill in the image details:
+   - id: Leave blank (auto-increment)
+   - product_id: The ID of the product this image belongs to
+   - image_url: Path to the image (e.g., "/assets/images/cakes/chocolate-2.jpg")
+   - display_order: Number indicating display order (0 for first image, 1 for second, etc.)
+   - created_at: Leave blank for current timestamp
+5. Click "Go" to add the image
+6. Repeat for each additional image
+
+### Example SQL for Adding Multiple Images
+
+```sql
+-- First/main image
+INSERT INTO product_images (product_id, image_url, display_order) 
+VALUES (5, '/assets/images/cakes/birthday-1.jpg', 0);
+
+-- Second image
+INSERT INTO product_images (product_id, image_url, display_order) 
+VALUES (5, '/assets/images/cakes/birthday-2.jpg', 1);
+
+-- Third image
+INSERT INTO product_images (product_id, image_url, display_order) 
+VALUES (5, '/assets/images/cakes/birthday-3.jpg', 2);
+```
+
+### Editing or Removing Images
+
+To edit or replace an image:
+1. Upload the new image to the server
+2. Update the image_url in the product_images table
+
+To remove an image:
+1. Find the image entry in the product_images table
+2. Click the "Delete" icon or use SQL:
+   ```sql
+   DELETE FROM product_images WHERE id = 10;
+   ```
+
+=======================================
+## 5. MODIFYING CAKE PRICES & SIZE PRICING
+=======================================
+
+### Changing Base Cake Prices
+
+You can change the base price of cakes in the `products` table of your database:
+
+#### Method 1: Using phpMyAdmin
+
+1. Open your web browser and go to: http://localhost/phpmyadmin/
+2. Log in with your MySQL username and password
+3. Select the Lumbi's Cakes database from the left sidebar
+4. Click on the "products" table
+5. Click the "Browse" tab to see all products
+6. Find the cake whose price you want to change
+7. Click the "Edit" (pencil) icon for that row
+8. Find the "price" field and update the value (e.g., change 29.99 to 34.99)
+9. Click "Go" to save your changes
+
+#### Method 2: Using SQL Command
+
+```sql
+-- Update price for a single product
+UPDATE products 
+SET price = 34.99 
+WHERE id = 3;
+
+-- Increase all regular cake prices by 10%
+UPDATE products 
+SET price = price * 1.10 
+WHERE category = 'regular';
+```
+
+### Modifying Cake Size Pricing
+
+The website automatically calculates prices for different cake sizes based on the base price and a multiplier. The size pricing is defined in the templates/cakes.php file:
+
+```php
+<select class="form-control" id="cake_size_<?php echo $cake['id']; ?>" name="cake_size" required>
+    <option value="6" data-price="<?php echo $cake['price']; ?>">6" (<?php echo number_format($cake['price'], 2); ?> zł)</option>
+    <option value="8" data-price="<?php echo $cake['price'] * 1.5; ?>">8" (<?php echo number_format($cake['price'] * 1.5, 2); ?> zł)</option>
+    <option value="10" data-price="<?php echo $cake['price'] * 2; ?>">10" (<?php echo number_format($cake['price'] * 2, 2); ?> zł)</option>
+    <option value="12" data-price="<?php echo $cake['price'] * 2.5; ?>">12" (<?php echo number_format($cake['price'] * 2.5, 2); ?> zł)</option>
+</select>
+```
+
+To change the price multipliers for different cake sizes:
+
+1. Navigate to: /Applications/XAMPP/xamppfiles/htdocs/Lumbi's_Cakes/templates/cakes.php
+2. Find the form section with the cake size selector (around line 70-80)
+3. Edit the multipliers in these lines:
+   - 6" cake: Base price (no multiplier, or × 1.0)
+   - 8" cake: Base price × 1.5
+   - 10" cake: Base price × 2.0
+   - 12" cake: Base price × 2.5
+4. Save the file
+
+For example, to make the 8" cake cost double instead of 1.5× the base price, change:
+```php
+<option value="8" data-price="<?php echo $cake['price'] * 1.5; ?>">8" (<?php echo number_format($cake['price'] * 1.5, 2); ?> zł)</option>
+```
+to:
+```php
+<option value="8" data-price="<?php echo $cake['price'] * 2.0; ?>">8" (<?php echo number_format($cake['price'] * 2.0, 2); ?> zł)</option>
+```
+
+### Changing Custom Cake Form Pricing
+
+If you have the custom cake form, its pricing is handled in the main.js file. To modify:
+
+1. Navigate to: /Applications/XAMPP/xamppfiles/htdocs/Lumbi's_Cakes/public/assets/js/main.js
+2. Find the CustomCakeForm.initializePriceCalculator function (around line 127-172)
+3. Update the sizeMultiplier values to match the ones in the cakes.php file
+4. Update the basePrice value (default is 30)
+5. Save the file
+
+=======================================
+## 6. IMAGE REQUIREMENTS & BEST PRACTICES
+=======================================
+
+For optimal display on the website, follow these guidelines:
+
+### Image Format & Size
+- Format: JPG, PNG, or WebP recommended
+- Resolution: 800×800 pixels recommended
+- Aspect ratio: Square (1:1) works best for the carousel
+- File size: Keep under 500KB for fast loading
+
+### Image Naming Conventions
+- Use lowercase letters
+- Use hyphens instead of spaces
+- Include product name and number
+- Examples: chocolate-cake-1.jpg, red-velvet-2.jpg
+
+### Image Quality Tips
+- Use well-lit, high-quality product photos
+- Maintain consistent style across all product images
+- Use a consistent background (white or transparent backgrounds work well)
+- Ensure the product is the main focus of the image
+
+=======================================
+## 7. TROUBLESHOOTING
+=======================================
+
+### Images Not Displaying
+- Check file paths are correct (should start with "/assets/images/...")
+- Verify image files exist in the specified location
+- Check file permissions (should be readable by web server)
+- Ensure image URLs don't have spaces or special characters
+
+### Carousel Not Working
+- Make sure you have at least two images for a product
+- Check browser console for any JavaScript errors
+- Verify the product_id in product_images matches the actual product
+
+### Database Errors
+- If you see database errors, check:
+  - Product IDs exist before referencing them in product_images
+  - All required fields are filled in
+  - Format of data matches the expected type (numbers for prices, text for descriptions)
+
+For any persistent issues, check the PHP error logs at: /Applications/XAMPP/xamppfiles/logs/php_error_log
+
+=======================================
+
+Need more help? Feel free to extend this guide with more specific instructions for your particular needs.
